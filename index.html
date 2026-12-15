@@ -49,7 +49,7 @@
             margin-right: -10px;
         }
 
-        img {
+        .gagaimg {
             display: block;
             width: min(600px, 100%);
             height: auto;
@@ -220,11 +220,13 @@
 <body>
 	<contentthings>
 		<audio id="song" src="song.mp3" preload="auto"></audio>
-	    <h1>The <span class="famef">F</span>ame</h1>
+	    <h1><img src="bluediamond.gif">The <span class="famef">F</span>ame  <img src="bluediamond.gif"></h1>
 		<br>
 		<center><p><a href="https://pgp.txt">pgp</a> <> <a href="https://t.me/thighpictures">Telegram</a></p></center>
 		<br>
-	    <img src="gaga.png" alt="Lady Gaga" onclick="toggleSong()">
+	    <img src="gaga.png" class="gagaimg" alt="Lady Gaga" onclick="toggleSong()">
+		<br>
+		<a href="https://t.me/komirawrs"><img src="telegram.gif"><img src="button.png"><img src="nightfallcity.png"><img src="neko.gif"><img src="nland.gif"><img src="miku.gif"></a>
 	</contentthings>
 </body>
 
@@ -262,8 +264,8 @@
             }
         }
     </script>
-
-	<script>
+	
+<script>
         const purpleStars = ['✦', '✧', '♦', '✬', '✫', '⋆'];
         let lastStarTime = 0;
         document.addEventListener("pointermove", (event) => {
