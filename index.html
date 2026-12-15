@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>the fame</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        @font-face {
+            font-family: "Fame";
+            src: url("font.otf") format("opentype");
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: black;
+            color: white;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+	contentthings {
+            max-width: 600px;
+	}
+        h1 {
+            font-family: "Fame", sans-serif;
+            font-size: clamp(55px, 9vw, 110px);
+            text-align: center;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            white-space: nowrap;
+        }
+
+        .famef {
+            display: inline-block;
+            transform: scaleX(-1) rotate(-12deg);
+            margin-right: -10px;
+        }
+
+        img {
+            display: block;
+            width: min(600px, 100%);
+            height: auto;
+            max-width: 100%;
+            margin-top: auto;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: clamp(45px, 13vw, 75px);
+                margin-top: 25px;
+                margin-bottom: 10px;
+            }
+
+            .famef {
+                margin-right: -6px;
+            }
+
+            img {
+                width: 100%;
+            }
+        }
+
+        .animated.infinite {
+            -webkit-animation-iteration-count: infinite;
+            animation-iteration-count: infinite;
+        }
+        .animated {
+            -webkit-animation-duration: 4s;
+            animation-duration: 4s;
+            -webkit-animation-fill-mode: both;
+            animation-fill-mode: both;
+        }
+        .animatedfast{
+            -webkit-animation-duration: 0.3s;
+            animation-duration: 0.3s;
+            -webkit-animation-fill-mode: both;
+            animation-fill-mode: both;
+        }
+        .animated.infinite {
+            -webkit-animation-iteration-count: infinite;
+            animation-iteration-count: infinite;
+        }
+
+        .animated.hinge {
+            -webkit-animation-duration: 2s;
+            nimation-duration: 2s;
+        }
+
+        .animated.flipOutX,
+        .animated.flipOutY,
+        .animated.bounceIn,
+        .animated.bounceOut {
+            -webkit-animation-duration: .75s;
+            animation-duration: .75s;
+        }
+
+        @-webkit-keyframes swing {
+
+            50% {
+                -webkit-transform: rotate3d(0, 0, 1, -6deg);
+                transform: rotate3d(0, 0, 1, -6deg);
+            }
+            to {
+                -webkit-transform: rotate3d(0, 0, 1, 6deg);
+                transform: rotate3d(0, 0, 1, 0deg);
+            }
+        }
+
+        @keyframes swing {
+            50% {
+                -webkit-transform: rotate3d(0, 0, 1, -6deg);
+                transform: rotate3d(0, 0, 1, -6deg);
+            }
+            to {
+                -webkit-transform: rotate3d(0, 0, 1, 0deg);
+                transform: rotate3d(0, 0, 1, 0deg);
+            }
+        }
+        .nodrag {
+            user-drag: none;
+            user-select: none;
+            -moz-user-select: none;
+            -webkit-user-drag: none;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+        }
+        .swing {
+            -webkit-transform-origin: top center;
+            transform-origin: top center;
+            -webkit-animation-name: swing;
+            animation-name: swing;
+        }
+        .animated {
+            -webkit-animation-duration: 4s;
+            animation-duration: 4s;
+            -webkit-animation-fill-mode: both;
+            animation-fill-mode: both;
+        }        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .fallingStar {
+            position: fixed;
+            top: -30px;
+            pointer-events: none;
+            z-index: 2;
+            color: white;
+            animation: fallStar linear forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes fallStar {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .cursorStar {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            color: #c77dff;
+            text-shadow:
+                0 0 5px #c77dff,
+                0 0 10px #a855f7,
+                0 0 20px #9333ea;
+            animation: cursorFade 1s ease-out forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes cursorFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -100%) scale(0) rotate(180deg);
+            }
+        }
+
+	a {
+		color: skyblue;
+	}
+    </style>
+</head>
+
+<body>
+	<contentthings>
+	    <h1>The <span class="famef">F</span>ame</h1>
+		<br>
+		<center><p><a href="https://pgp.txt">pgp</a> <> <a href="https://t.me/thighpictures">Telegram</a></p></center>
+		<br>
+	    <img src="gaga.png" alt="Lady Gaga">
+	</contentthings>
+</body>
+
+
+
+    <script>
+        const starChars = ['💎', '💎', '💎', '💎', '💎', '💎'];
+        function createFallingStar() {
+            const star = document.createElement("div");
+            star.className = "fallingStar";
+            star.textContent = starChars[
+                Math.floor(Math.random() * starChars.length)
+            ];
+            star.style.left = Math.random() * window.innerWidth + "px";
+            star.style.fontSize = (Math.random() * 8 + 10) + "px";
+            star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(star);
+            star.addEventListener("animationend", () => {
+                star.remove();
+            });
+        }
+        setInterval(createFallingStar, 200);
+    </script>
+
+    <script>
+        const purpleStars = ['✦', '✧', '♦', '✬', '✫', '⋆'];
+        let lastStarTime = 0;
+        document.addEventListener("pointermove", (event) => {
+            const now = Date.now();
+            if (now - lastStarTime < 35) return;
+            lastStarTime = now;
+            const star = document.createElement("div");
+            star.className = "cursorStar";
+            star.textContent = purpleStars[
+                Math.floor(Math.random() * purpleStars.length)
+            ];
+            star.style.left = event.clientX + "px";
+            star.style.top = event.clientY + "px";
+            star.style.fontSize = (Math.random() * 12 + 10) + "px";
+            document.body.appendChild(star);
+            star.addEventListener("animationend", () => {
+                star.remove();
+            });
+
+        });
+
+    </script>
+
+
+</html>
