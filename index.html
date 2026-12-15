@@ -219,11 +219,12 @@
 
 <body>
 	<contentthings>
+		<audio id="song" src="song.mp3" preload="auto"></audio>
 	    <h1>The <span class="famef">F</span>ame</h1>
 		<br>
 		<center><p><a href="https://pgp.txt">pgp</a> <> <a href="https://t.me/thighpictures">Telegram</a></p></center>
 		<br>
-	    <img src="gaga.png" alt="Lady Gaga">
+	    <img src="gaga.png" alt="Lady Gaga" onclick="toggleSong()">
 	</contentthings>
 </body>
 
@@ -247,8 +248,21 @@
         }
         setInterval(createFallingStar, 200);
     </script>
-
+	
     <script>
+        function toggleSong() {
+            var song = document.getElementById("song");
+
+            if (song.paused) {
+                song.play().catch(function(error) {
+                    console.log("Playback failed:", error);
+                });
+            } else {
+                song.pause();
+            }
+        }
+    </script>
+	
         const purpleStars = ['✦', '✧', '♦', '✬', '✫', '⋆'];
         let lastStarTime = 0;
         document.addEventListener("pointermove", (event) => {
